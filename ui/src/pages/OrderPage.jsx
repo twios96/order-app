@@ -3,62 +3,21 @@ import MenuCard from "../components/MenuCard";
 import Cart from "../components/Cart";
 import "./OrderPage.css";
 
-// 메뉴 데이터
-const menuData = [
-  {
-    id: 1,
-    name: "아메리카노(ICE)",
-    price: 4000,
-    description: "깔끔한 설명...",
-    image:
-      "https://images.unsplash.com/photo-1517487881594-2787fef5ebf7?w=400&h=300&fit=crop",
-  },
-  {
-    id: 2,
-    name: "아메리카노(HOT)",
-    price: 4000,
-    description: "깔끔한 설명...",
-    image:
-      "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=400&h=300&fit=crop",
-  },
-  {
-    id: 3,
-    name: "카페라떼",
-    price: 5000,
-    description: "깔끔한 설명...",
-    image:
-      "https://images.unsplash.com/photo-1561047029-3000c68339ca?w=400&h=300&fit=crop",
-  },
-  {
-    id: 4,
-    name: "카푸치노",
-    price: 5000,
-    description: "부드러운 우유 거품이 특징인 커피",
-    image:
-      "https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=400&h=300&fit=crop",
-  },
-  {
-    id: 5,
-    name: "바닐라라떼",
-    price: 5500,
-    description: "달콤한 바닐라 향이 가득한 라떼",
-    image:
-      "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400&h=300&fit=crop",
-  },
-  {
-    id: 6,
-    name: "카라멜 마키아또",
-    price: 5500,
-    description: "달콤한 카라멜 시럽과 우유의 조화",
-    image:
-      "https://images.unsplash.com/photo-1599639957043-f3aa5c986398?w=400&h=300&fit=crop",
-  },
-];
-
-function OrderPage() {
+function OrderPage({ menuData, menus, onCreateOrder }) {
   const [cartItems, setCartItems] = useState([]);
 
   const handleAddToCart = (item) => {
+    // 재고 확인
+    const menuStock = menus.find((menu) => menu.name === item.name);
+    const currentCartQuantity = cartItems
+      .filter((cartItem) => cartItem.name === item.name)
+      .reduce((sum, cartItem) => sum + cartItem.quantity, 0);
+
+    if (menuStock && menuStock.stock <= currentCartQuantity) {
+      alert(`${item.name}의 재고가 부족합니다.`);
+      return;
+    }
+
     setCartItems((prevItems) => {
       // 동일한 메뉴와 옵션이 있는지 확인
       const existingItemIndex = prevItems.findIndex(
@@ -85,11 +44,22 @@ function OrderPage() {
       return;
     }
 
-    // 주문 처리 로직 (추후 API 연동)
+    // 재고 확인
+    for (const item of cartItems) {
+      const menuStock = menus.find((menu) => menu.name === item.name);
+      if (!menuStock || menuStock.stock < item.quantity) {
+        alert(`${item.name}의 재고가 부족합니다.`);
+        return;
+      }
+    }
+
+    // 주문 처리
     const totalPrice = cartItems.reduce(
       (sum, item) => sum + item.price * item.quantity,
       0
     );
+
+    onCreateOrder(cartItems);
 
     alert(`주문이 완료되었습니다!\n총 금액: ${totalPrice.toLocaleString()}원`);
 
@@ -101,9 +71,17 @@ function OrderPage() {
     <div className="order-page">
       <div className="menu-section">
         <div className="menu-grid">
-          {menuData.map((menu) => (
-            <MenuCard key={menu.id} menu={menu} onAddToCart={handleAddToCart} />
-          ))}
+          {menuData.map((menu) => {
+            const menuStock = menus.find((m) => m.name === menu.name);
+            return (
+              <MenuCard
+                key={menu.id}
+                menu={menu}
+                stock={menuStock?.stock || 0}
+                onAddToCart={handleAddToCart}
+              />
+            );
+          })}
         </div>
       </div>
 

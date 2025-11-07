@@ -1,28 +1,358 @@
 .admin-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.admin-page section {
   background-color: #fff;
   padding: 2rem;
   border-radius: 12px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 2rem;
 }
 
 .admin-page h2 {
   color: #333;
-  margin-bottom: 1rem;
+  margin-bottom: 1.5rem;
   font-size: 1.5rem;
+  font-weight: 600;
+  border-bottom: 2px solid #f0f0f0;
+  padding-bottom: 0.75rem;
 }
 
-.admin-page p {
-  color: #666;
-  line-height: 1.6;
+/* 관리자 대시보드 */
+.dashboard-section .stats-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.stat-card {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 1.5rem;
+  border-radius: 8px;
+  text-align: center;
+  color: white;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  opacity: 0.9;
   margin-bottom: 0.5rem;
 }
 
-.admin-note {
-  margin-top: 1rem;
-  padding: 1rem;
-  background-color: #f0f9ff;
-  border-left: 4px solid #2563eb;
-  color: #1e40af;
+.stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+/* 재고 현황 */
+.inventory-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.inventory-card {
+  background: #f8f9fa;
+  padding: 1.5rem;
+  border-radius: 8px;
+  border: 2px solid #e9ecef;
+  transition: all 0.2s;
+}
+
+.inventory-card:hover {
+  border-color: #667eea;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.2);
+}
+
+.inventory-card .menu-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+.stock-info {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.stock-count {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #667eea;
+}
+
+.stock-status {
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.stock-status.stock-normal {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+
+.stock-status.stock-warning {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.stock-status.stock-out {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+.stock-controls {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.stock-btn {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stock-btn.increase {
+  background-color: #10b981;
+  color: white;
+}
+
+.stock-btn.increase:hover {
+  background-color: #059669;
+  transform: scale(1.1);
+}
+
+.stock-btn.decrease {
+  background-color: #ef4444;
+  color: white;
+}
+
+.stock-btn.decrease:hover:not(:disabled) {
+  background-color: #dc2626;
+  transform: scale(1.1);
+}
+
+.stock-btn:disabled {
+  background-color: #d1d5db;
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* 주문 현황 */
+.orders-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+.no-orders {
+  text-align: center;
+  color: #999;
+  padding: 2rem;
+  font-size: 1rem;
+}
+
+.order-card {
+  background: #f8f9fa;
+  padding: 1.5rem;
+  border-radius: 8px;
+  border: 2px solid #e9ecef;
+  transition: all 0.2s;
+}
+
+.order-card:hover {
+  border-color: #667eea;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.2);
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.order-time {
+  font-size: 0.95rem;
+  color: #666;
   font-weight: 500;
 }
 
+.order-total {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #333;
+}
+
+.order-items {
+  margin-bottom: 1rem;
+}
+
+.order-item {
+  color: #444;
+  padding: 0.5rem 0;
+  font-size: 1rem;
+}
+
+.order-options {
+  color: #667eea;
+  font-size: 0.9rem;
+  margin-left: 0.5rem;
+}
+
+.order-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #dee2e6;
+}
+
+.status-btn {
+  padding: 0.5rem 1.5rem;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: white;
+}
+
+.status-btn.status-주문-접수 {
+  background-color: #3b82f6;
+}
+
+.status-btn.status-주문-접수:hover {
+  background-color: #2563eb;
+}
+
+.status-btn.status-제조-중 {
+  background-color: #f59e0b;
+}
+
+.status-btn.status-제조-중:hover {
+  background-color: #d97706;
+}
+
+.status-btn.status-제조-완료 {
+  background-color: #10b981;
+}
+
+.status-btn:disabled {
+  background-color: #d1d5db;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.status-badge {
+  padding: 0.4rem 1rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.status-badge.status-주문-접수 {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+.status-badge.status-제조-중 {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.status-badge.status-제조-완료 {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+
+/* 반응형 디자인 */
+@media (max-width: 1024px) {
+  .dashboard-section .stats-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .inventory-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-page {
+    padding: 1rem;
+  }
+
+  .admin-page section {
+    padding: 1.5rem;
+  }
+
+  .dashboard-section .stats-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+
+  .stat-card {
+    padding: 1rem;
+  }
+
+  .stat-value {
+    font-size: 1.5rem;
+  }
+
+  .inventory-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-section .stats-container {
+    grid-template-columns: 1fr;
+  }
+
+  .order-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .order-footer {
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: stretch;
+  }
+
+  .status-btn {
+    width: 100%;
+  }
+}
