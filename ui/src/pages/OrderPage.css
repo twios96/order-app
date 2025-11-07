@@ -1,0 +1,66 @@
+.order-page {
+  display: grid;
+  grid-template-columns: 1fr 700px;
+  gap: 2rem;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.menu-section {
+  flex: 1;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.cart-section {
+  width: 700px;
+}
+
+/* 반응형 디자인 */
+@media (max-width: 1600px) {
+  .order-page {
+    grid-template-columns: 1fr 600px;
+  }
+
+  .cart-section {
+    width: 600px;
+  }
+
+  .menu-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 1024px) {
+  .order-page {
+    grid-template-columns: 1fr;
+  }
+
+  .cart-section {
+    width: 100%;
+    position: relative;
+  }
+
+  .cart {
+    position: relative !important;
+    top: 0 !important;
+  }
+
+  .menu-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .order-page {
+    gap: 1.5rem;
+  }
+}
