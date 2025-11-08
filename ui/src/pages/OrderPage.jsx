@@ -1,10 +1,12 @@
 import { useState } from "react";
 import MenuCard from "../components/MenuCard";
 import Cart from "../components/Cart";
+import Toast from "../components/Toast";
 import "./OrderPage.css";
 
 function OrderPage({ menuData, menus, onCreateOrder }) {
   const [cartItems, setCartItems] = useState([]);
+  const [toast, setToast] = useState(null);
 
   const handleAddToCart = (item) => {
     // 재고 확인
@@ -14,7 +16,10 @@ function OrderPage({ menuData, menus, onCreateOrder }) {
       .reduce((sum, cartItem) => sum + cartItem.quantity, 0);
 
     if (menuStock && menuStock.stock <= currentCartQuantity) {
-      alert(`${item.name}의 재고가 부족합니다.`);
+      setToast({
+        message: `${item.name}의 재고가 부족합니다.`,
+        type: "warning",
+      });
       return;
     }
 
@@ -40,7 +45,10 @@ function OrderPage({ menuData, menus, onCreateOrder }) {
 
   const handleOrder = () => {
     if (cartItems.length === 0) {
-      alert("장바구니가 비어있습니다.");
+      setToast({
+        message: "장바구니가 비어있습니다.",
+        type: "warning",
+      });
       return;
     }
 
@@ -48,7 +56,10 @@ function OrderPage({ menuData, menus, onCreateOrder }) {
     for (const item of cartItems) {
       const menuStock = menus.find((menu) => menu.name === item.name);
       if (!menuStock || menuStock.stock < item.quantity) {
-        alert(`${item.name}의 재고가 부족합니다.`);
+        setToast({
+          message: `${item.name}의 재고가 부족합니다.`,
+          type: "error",
+        });
         return;
       }
     }
@@ -61,14 +72,49 @@ function OrderPage({ menuData, menus, onCreateOrder }) {
 
     onCreateOrder(cartItems);
 
-    alert(`주문이 완료되었습니다!\n총 금액: ${totalPrice.toLocaleString()}원`);
+    setToast({
+      message: `주문이 완료되었습니다! 총 금액: ${totalPrice.toLocaleString()}원`,
+      type: "success",
+    });
 
     // 장바구니 초기화
     setCartItems([]);
   };
 
+  const handleUpdateQuantity = (index, newQuantity) => {
+    // 재고 확인
+    const item = cartItems[index];
+    const menuStock = menus.find((menu) => menu.name === item.name);
+    
+    if (menuStock && menuStock.stock < newQuantity) {
+      setToast({
+        message: `${item.name}의 재고가 부족합니다. (재고: ${menuStock.stock}개)`,
+        type: "warning",
+      });
+      return;
+    }
+
+    setCartItems((prevItems) => {
+      const newItems = [...prevItems];
+      newItems[index] = { ...newItems[index], quantity: newQuantity };
+      return newItems;
+    });
+  };
+
+  const handleRemoveItem = (index) => {
+    setCartItems((prevItems) => prevItems.filter((_, i) => i !== index));
+  };
+
   return (
     <div className="order-page">
+      {toast && (
+        <Toast
+          message={toast.message}
+          type={toast.type}
+          onClose={() => setToast(null)}
+        />
+      )}
+
       <div className="menu-section">
         <div className="menu-grid">
           {menuData.map((menu) => {
@@ -86,7 +132,12 @@ function OrderPage({ menuData, menus, onCreateOrder }) {
       </div>
 
       <div className="cart-section">
-        <Cart cartItems={cartItems} onOrder={handleOrder} />
+        <Cart
+          cartItems={cartItems}
+          onOrder={handleOrder}
+          onUpdateQuantity={handleUpdateQuantity}
+          onRemoveItem={handleRemoveItem}
+        />
       </div>
     </div>
   );
